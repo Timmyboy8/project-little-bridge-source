@@ -1,10 +1,11 @@
 export type DonationLanguage = 'en' | 'th';
 type Text = Record<DonationLanguage, string>;
-export type Donation = { id: string; number: number; pending?: boolean; provinceId: string; province: Text; name: Text; date?: string; dateLabel?: Text; summary: Text; childrenSupported?: Text; communityLabel?: Text; video?: { file: string; poster: string; caption: Text }; paragraphs: Text[]; photos: { file: string; width?: number; height?: number; coverPosition?: string; caption: Text; orientation: 'landscape' | 'portrait' }[] };
+export type Donation = { id: string; number: number; pending?: boolean; facebookPost?: string; provinceId: string; province: Text; name: Text; date?: string; dateLabel?: Text; summary: Text; childrenSupported?: Text; communityLabel?: Text; video?: { file: string; poster: string; caption: Text }; paragraphs: Text[]; photos: { file: string; width?: number; height?: number; coverPosition?: string; caption: Text; orientation: 'landscape' | 'portrait' }[] };
 export const donations: Donation[] = [
   {
     id: 'first-prototype', number: 1, provinceId: 'bkk', province: {en:'Bangkok',th:'กรุงเทพมหานคร'},
-    name: {en:'The Foundation of the Welfare of the Mentally Retarded of Thailand Under the Royal Patronage of H.M.The Queen',th:'มูลนิธิช่วยคนปัญญาอ่อนแห่งประเทศไทย ในพระบรมราชินูปถัมภ์'},
+    date:'2026-07-14', dateLabel:{en:'14 July 2026',th:'14 กรกฎาคม 2569'},
+    name: {en:'Foundation for the Welfare of People with Intellectual Disabilities in Thailand under the Royal Patronage of H.M. the Queen',th:'มูลนิธิช่วยคนปัญญาอ่อนแห่งประเทศไทย ในพระบรมราชินูปถัมภ์'},
     summary: {en:'Our first Emotion Sync donation, entrusted to the foundation for onward donation on our behalf.',th:'ส่งมอบ Emotion Sync ครั้งแรกให้มูลนิธิ เพื่อช่วยส่งต่ออุปกรณ์ไปบริจาคแทนทีมของเรา'},
     paragraphs: [{en:'The foundation supports individuals with intellectual disabilities, developmental delays, and related cognitive impairments. It is not a children’s residential care facility.',th:'มูลนิธิสนับสนุนบุคคลที่มีความบกพร่องทางสติปัญญา พัฒนาการล่าช้า และความบกพร่องด้านการรู้คิดที่เกี่ยวข้อง โดยไม่ได้เป็นสถานดูแลเด็กแบบพักอาศัย'}, {en:'The foundation received our Emotion Sync device to arrange an onward donation on our behalf. This was the first donation in Project Little Bridge’s journey.',th:'มูลนิธิรับอุปกรณ์ Emotion Sync ของเราไว้ เพื่อช่วยส่งต่อไปบริจาคแทนทีม นับเป็นการส่งมอบครั้งแรกของ Project Little Bridge'}], photos: [{file:'donation.jpg',orientation:'landscape',width:1477,height:1108,coverPosition:'center 65%',caption:{en:'Donating our first Emotion Sync prototype to the foundation',th:'ส่งมอบต้นแบบ Emotion Sync เครื่องแรกให้มูลนิธิ'}}]
   },
@@ -184,6 +185,14 @@ export const donations: Donation[] = [
       }
     }
   ]
+}, {
+  id:'tung-song-hong', number:9, provinceId:'bkk', province:{en:'Bangkok',th:'กรุงเทพมหานคร'},
+  name:{en:'Tung Song Hong Community Child Development Center',th:'ศูนย์เด็กทุ่งสองห้อง'},
+  summary:{en:'The center received an Emotion Sync device for its community of ~30 students.',th:'ศูนย์ได้รับอุปกรณ์ Emotion Sync สำหรับนักเรียน ~30 คน'},
+  childrenSupported:{en:'~30 students',th:'นักเรียน ~30 คน'}, communityLabel:{en:'Students at the center',th:'จำนวนนักเรียนที่ศูนย์'},
+  paragraphs:[{en:'We donated Emotion Sync to the center in Bangkok. The center shared photos of the device and a guide to its buttons on its Facebook page.',th:'เราส่งมอบ Emotion Sync ให้ศูนย์เด็กทุ่งสองห้องในกรุงเทพฯ ทางศูนย์ได้แชร์ภาพอุปกรณ์และคำแนะนำการใช้ปุ่มต่าง ๆ บนเพจเฟซบุ๊กของศูนย์'}],
+  facebookPost:'https://www.facebook.com/share/p/1GKuZXoyBd/',
+  photos:[{file:'device.jpg',width:1280,height:1280,orientation:'landscape',coverPosition:'center 58%',caption:{en:'The donated Emotion Sync device, photographed by the center.',th:'อุปกรณ์ Emotion Sync ที่ได้รับบริจาค ภาพถ่ายโดยทางศูนย์'}},{file:'facebook-post.png',width:692,height:755,orientation:'portrait',caption:{en:'The center’s Facebook post showing the device and its controls.',th:'โพสต์เฟซบุ๊กของศูนย์ที่แสดงอุปกรณ์และวิธีใช้ปุ่มต่าง ๆ'}}]
 }
 ];
 export const donationPhoto = (visit: Donation, file: string) => `/donations/${visit.id}/${file}`;
